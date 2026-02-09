@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AN'JO-BUSINESS INTERNATIONAL | Vente en Gros de Vêtements à Paris</title>
+    <meta name="description" content="AN'JO-BUSINESS INTERNATIONAL - Marché de vente en gros de vêtements à Paris 18e. Grossiste mode, prêt-à-porter homme, femme, enfant. 159 Rue des Poissonniers, 75018 Paris.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--gold:#C6A756;--gold-light:#E2D1A0;--gold-dark:#9E832F;--noir:#080808;--noir-card:#0F0F0F;--noir-soft:#151515;--noir-border:#1E1E1E;--cream:#F8F4EB;--gris:#7A7A7A;--gris-clair:#ABABAB}
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{font-family:'Sora',sans-serif;background:var(--noir);color:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+        #preloader{position:fixed;inset:0;z-index:9999;background:var(--noir);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+        #preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-text{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold);animation:pulse 1.5s ease-in-out infinite}
+
+        nav{position:fixed;top:0;width:100%;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(8,8,8,.8);backdrop-filter:blur(24px);border-bottom:1px solid rgba(198,167,86,.08);transition:all .4s}
+        nav.scrolled{padding:.8rem 3rem;background:rgba(8,8,8,.95);border-bottom-color:rgba(198,167,86,.15)}
+        .nav-logo{display:flex;flex-direction:column}
+        .nav-logo .brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;color:var(--gold);letter-spacing:2px;line-height:1}
+        .nav-logo .sub{font-size:.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--gris-clair);margin-top:2px}
+        .nav-menu{display:flex;gap:2.5rem;list-style:none}
+        .nav-menu a{color:var(--cream);text-decoration:none;font-size:.78rem;font-weight:400;letter-spacing:2px;text-transform:uppercase;position:relative;transition:color .3s}
+        .nav-menu a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1.5px;background:var(--gold);transition:width .4s cubic-bezier(.25,.8,.25,1)}
+        .nav-menu a:hover{color:var(--gold)}.nav-menu a:hover::after{width:100%}
+        .nav-cta{display:flex;align-items:center;gap:.6rem;color:var(--gold);text-decoration:none;font-size:.85rem;font-weight:600;padding:.6rem 1.4rem;border:1px solid rgba(198,167,86,.3);border-radius:50px;transition:all .3s}
+        .nav-cta:hover{background:rgba(198,167,86,.1);border-color:var(--gold)}
+        .hamburger{display:none;cursor:pointer;flex-direction:column;gap:6px;background:none;border:none;padding:8px}
+        .hamburger span{width:26px;height:1.5px;background:var(--gold);transition:.4s;display:block}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+        /* HERO */
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+        .hero-bg-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&q=80') center/cover no-repeat}
+        .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.82) 0%,rgba(8,8,8,.7) 40%,rgba(8,8,8,.88) 100%)}
+        .hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:950px}
+        .hero-stars{display:flex;justify-content:center;gap:6px;margin-bottom:1.5rem}
+        .hero-stars .star{width:20px;height:20px;fill:var(--gold);filter:drop-shadow(0 0 8px rgba(198,167,86,.5));animation:starIn .6s ease both}
+        .hero-stars .star:nth-child(1){animation-delay:.1s}.hero-stars .star:nth-child(2){animation-delay:.2s}.hero-stars .star:nth-child(3){animation-delay:.3s}.hero-stars .star:nth-child(4){animation-delay:.4s}.hero-stars .star:nth-child(5){animation-delay:.5s}
+        .hero-rating{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);margin-bottom:2rem;animation:fadeUp 1s ease .6s both}
+        .hero-badge{display:inline-flex;align-items:center;gap:.75rem;padding:.6rem 2rem;border:1px solid rgba(198,167,86,.25);border-radius:50px;margin-bottom:2.5rem;animation:fadeUp 1s ease .3s both;background:rgba(8,8,8,.4);backdrop-filter:blur(10px)}
+        .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;box-shadow:0 0 10px rgba(76,175,80,.5);animation:blink 2s infinite}
+        .hero-badge span{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gris-clair)}
+        .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7.5vw,6rem);font-weight:700;line-height:1;margin-bottom:1.5rem;animation:fadeUp 1s ease .5s both}
+        .hero h1 .line{display:block}.hero h1 .accent{color:var(--gold)}.hero h1 .thin{font-weight:400;font-style:italic}
+        .hero-desc{font-size:1.05rem;color:var(--gris-clair);max-width:580px;margin:0 auto 3rem;line-height:1.8;animation:fadeUp 1s ease .7s both}
+        .hero-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;animation:fadeUp 1s ease .9s both}
+
+        .btn{padding:1rem 2.5rem;border-radius:4px;font-family:'Sora',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .4s;border:none;display:inline-flex;align-items:center;gap:.5rem}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--noir);box-shadow:0 4px 30px rgba(198,167,86,.25)}
+        .btn-gold:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(198,167,86,.4)}
+        .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(248,244,235,.2)}
+        .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+        /* TICKER */
+        .ticker{background:var(--gold);padding:.75rem 0;overflow:hidden;white-space:nowrap}
+        .ticker-track{display:inline-flex;animation:ticker 35s linear infinite}
+        .ticker-item{font-family:'Cormorant Garamond',serif;font-size:.8rem;font-weight:700;color:var(--noir);letter-spacing:4px;text-transform:uppercase;padding:0 2.5rem;display:inline-flex;align-items:center;gap:2.5rem}
+        .ticker-dot{width:5px;height:5px;border-radius:50%;background:var(--noir);opacity:.5}
+
+        /* SECTIONS */
+        section{padding:7rem 2rem}.container{max-width:1200px;margin:0 auto}
+        .section-label{font-size:.68rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block}
+        .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:1.2rem}
+        .section-desc{color:var(--gris);max-width:520px;line-height:1.8;font-size:.95rem}
+        .section-header{text-align:center;margin-bottom:4rem}.section-header .section-desc{margin:.8rem auto 0}
+
+        /* ABOUT */
+        #apropos{background:var(--noir-soft)}
+        .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+        .about-visual{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid rgba(198,167,86,.1)}
+        .about-visual img{width:100%;height:100%;object-fit:cover}
+        .about-visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.1) 0%,rgba(8,8,8,.5) 100%)}
+        .about-visual-badges{position:absolute;bottom:2rem;left:2rem;right:2rem;display:flex;gap:1rem;flex-wrap:wrap;z-index:2}
+        .about-visual-badge{background:rgba(8,8,8,.7);backdrop-filter:blur(12px);border:1px solid rgba(198,167,86,.2);border-radius:10px;padding:.8rem 1.2rem;display:flex;align-items:center;gap:.6rem}
+        .about-visual-badge .emoji{font-size:1.4rem}
+        .about-visual-badge .label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-light);font-weight:500}
+
+        .about-text .section-desc{margin-bottom:1.5rem}
+        .about-stats{display:flex;gap:3rem;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--noir-border)}
+        .about-stat .num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1}
+        .about-stat .txt{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--gris);margin-top:.3rem}
+
+        /* CATEGORIES */
+        .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+        .cat-card{background:var(--noir-card);border:1px solid var(--noir-border);border-radius:14px;overflow:hidden;position:relative;transition:all .45s cubic-bezier(.25,.8,.25,1)}
+        .cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s;z-index:2}
+        .cat-card:hover{transform:translateY(-8px);border-color:rgba(198,167,86,.15);box-shadow:0 25px 60px rgba(0,0,0,.4)}
+        .cat-card:hover::before{opacity:1}
+        .cat-card:hover .cat-img img{transform:scale(1.08)}
+        .cat-img{width:100%;height:220px;overflow:hidden;position:relative}
+        .cat-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
+        .cat-img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,8,8,.8) 100%)}
+        .cat-body{padding:1.8rem 2rem 2rem}
+        .cat-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:.8rem}
+        .cat-card p{color:var(--gris);font-size:.88rem;line-height:1.7}
+
+        /* AVANTAGES */
+        #avantages{background:var(--noir-soft);position:relative;overflow:hidden}
+        .adv-bg{position:absolute;inset:0;opacity:.08}
+        .adv-bg img{width:100%;height:100%;object-fit:cover}
+        .adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;position:relative;z-index:1}
+        .adv-card{padding:2.5rem 2rem;border-radius:14px;border:1px solid var(--noir-border);background:rgba(15,15,15,.85);backdrop-filter:blur(10px);text-align:center;transition:border-color .3s}
+        .adv-card:hover{border-color:rgba(198,167,86,.2)}
+        .adv-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:rgba(198,167,86,.12);line-height:1;margin-bottom:1rem}
+        .adv-card h4{font-size:1rem;font-weight:600;margin-bottom:.75rem}
+        .adv-card p{color:var(--gris);font-size:.88rem;line-height:1.65}
+
+        /* GALLERY */
+        #galerie{background:var(--noir)}
+        .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:250px 250px;gap:1rem}
+        .gallery-item{border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+        .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+        .gallery-item:hover img{transform:scale(1.1)}
+        .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,8,8,.6) 100%);opacity:0;transition:opacity .3s}
+        .gallery-item:hover::after{opacity:1}
+        .gallery-item:nth-child(1){grid-column:span 2}
+        .gallery-item:nth-child(4){grid-column:span 2}
+
+        /* CTA */
+        .cta-banner{position:relative;padding:6rem 2rem;text-align:center;overflow:hidden}
+        .cta-banner-bg{position:absolute;inset:0}
+        .cta-banner-bg img{width:100%;height:100%;object-fit:cover}
+        .cta-banner-overlay{position:absolute;inset:0;background:rgba(8,8,8,.85)}
+        .cta-inner{position:relative;z-index:1}
+        .cta-banner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:1rem}
+        .cta-banner p{color:var(--gris-clair);max-width:500px;margin:0 auto 2.5rem;line-height:1.7}
+
+        /* CONTACT */
+        #contact{background:var(--noir-soft)}
+        .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+        .contact-info{display:flex;flex-direction:column;gap:2.5rem}
+        .contact-block{display:flex;gap:1.2rem;align-items:flex-start}
+        .contact-icon{width:52px;height:52px;border-radius:14px;background:rgba(198,167,86,.08);border:1px solid rgba(198,167,86,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem}
+        .contact-block h4{font-size:.95rem;margin-bottom:.3rem}
+        .contact-block p{color:var(--gris);font-size:.9rem;line-height:1.6}
+        .contact-block a{color:var(--gold);text-decoration:none;transition:.3s}
+        .contact-block a:hover{color:var(--gold-light)}
+
+        .hours-card{background:var(--noir-card);border:1px solid rgba(198,167,86,.1);border-radius:16px;padding:2.5rem;max-width:500px}
+        .hours-card h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--noir-border)}
+        .hours-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid rgba(248,244,235,.03);font-size:.9rem}
+        .hours-row:last-child{border:none}.hours-row .day{color:var(--cream);font-weight:500}.hours-row .time{color:var(--gold-light)}
+        .hours-row.today{background:rgba(198,167,86,.05);border-radius:6px;padding:.7rem .8rem}
+
+        .contact-form{display:flex;flex-direction:column;gap:1rem}
+        .form-row{display:flex;gap:1rem}.form-row>*{flex:1}
+        .contact-form input,.contact-form select,.contact-form textarea{background:var(--noir-card);border:1px solid var(--noir-border);border-radius:10px;padding:1rem 1.2rem;color:var(--cream);font-family:'Sora',sans-serif;font-size:.9rem;transition:border-color .3s;outline:none;width:100%}
+        .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--gold)}
+        .contact-form textarea{resize:vertical;min-height:130px}
+        .contact-form select{cursor:pointer}.contact-form select option{background:var(--noir-card)}
+        .contact-form .btn{align-self:flex-start}
+
+        /* MAP */
+        .map-section{padding:0}
+        .map-container{width:100%;height:400px;filter:grayscale(.8) contrast(1.1) brightness(.7);transition:filter .5s}
+        .map-container:hover{filter:grayscale(.3) contrast(1) brightness(.85)}
+        .map-container iframe{width:100%;height:100%;border:none}
+
+        /* FOOTER */
+        footer{padding:3rem 2rem 1.5rem;border-top:1px solid rgba(198,167,86,.08)}
+        .footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+        .footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold)}
+        .footer-copy{color:var(--gris);font-size:.75rem;letter-spacing:1px}
+        .footer-links{display:flex;gap:2rem}
+        .footer-links a{color:var(--gris);text-decoration:none;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;transition:color .3s}
+        .footer-links a:hover{color:var(--gold)}
+
+        /* MOBILE MENU */
+        .mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(8,8,8,.97);backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s}
+        .mobile-menu.open{opacity:1;visibility:visible}
+        .mobile-menu ul{list-style:none;text-align:center}.mobile-menu li{margin:1.5rem 0}
+        .mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--cream);text-decoration:none;transition:color .3s}
+        .mobile-menu a:hover{color:var(--gold)}
+
+        /* ANIMATIONS */
+        @keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes starIn{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+        @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        .reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.25,.8,.25,1),transform .9s cubic-bezier(.25,.8,.25,1)}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+
+        @media(max-width:900px){
+            nav{padding:1rem 1.5rem}.nav-menu,.nav-cta{display:none}.hamburger{display:flex}
+            .about-layout{grid-template-columns:1fr;gap:3rem}.about-visual{aspect-ratio:16/10}
+            .contact-layout{grid-template-columns:1fr}.form-row{flex-direction:column}
+            .footer-inner{flex-direction:column;text-align:center}
+            .cat-grid{grid-template-columns:1fr}
+            .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+            .gallery-item:nth-child(1){grid-column:span 2}.gallery-item:nth-child(4){grid-column:span 2}
+        }
+        @media(max-width:600px){
+            section{padding:4rem 1.2rem}.about-stats{flex-wrap:wrap;gap:2rem}
+            .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto}
+            .gallery-item:nth-child(1),.gallery-item:nth-child(4){grid-column:span 1}
+            .gallery-item{height:200px}
+        }
+    </style>
+</head>
+<body>
+
+<div id="preloader"><div class="loader-text">AN'JO-BUSINESS</div></div>
+
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="#accueil" onclick="toggleMenu()">Accueil</a></li>
+        <li><a href="#apropos" onclick="toggleMenu()">À Propos</a></li>
+        <li><a href="#produits" onclick="toggleMenu()">Produits</a></li>
+        <li><a href="#galerie" onclick="toggleMenu()">Galerie</a></li>
+        <li><a href="#avantages" onclick="toggleMenu()">Avantages</a></li>
+        <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        <li><a href="tel:+33752778500" style="color:var(--gold)" onclick="toggleMenu()">07 52 77 85 00</a></li>
+    </ul>
+</div>
+
+<nav id="navbar">
+    <div class="nav-logo"><span class="brand">AN'JO-BUSINESS</span><span class="sub">International</span></div>
+    <ul class="nav-menu">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À Propos</a></li>
+        <li><a href="#produits">Produits</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#avantages">Avantages</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+33752778500" class="nav-cta">📞 07 52 77 85 00</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO with background image -->
+<section class="hero" id="accueil">
+    <div class="hero-bg-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-stars">
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="hero-rating">Grossiste noté 5/5 étoiles sur Google</div>
+        <div class="hero-badge"><div class="dot"></div><span>Ouvert aujourd'hui — Ferme à 20h00</span></div>
+        <h1><span class="line">Votre Grossiste</span><span class="line"><span class="accent">Vêtements</span> <span class="thin">à Paris</span></span></h1>
+        <p class="hero-desc">Marché de vente en gros de vêtements au cœur du 18ème arrondissement. Prêt-à-porter homme, femme et enfant à prix grossiste, pour les professionnels et revendeurs.</p>
+        <div class="hero-actions">
+            <a href="tel:+33752778500" class="btn btn-gold">📞 Appelez-nous</a>
+            <a href="#produits" class="btn btn-ghost">Nos Produits →</a>
+        </div>
+    </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">
+    <span class="ticker-item">Vente en Gros <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Prêt-à-Porter <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Mode Homme <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Mode Femme <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Mode Enfant <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Paris 18ème <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Prix Grossiste <span class="ticker-dot"></span></span>
+    <span class="ticker-item">5 Étoiles <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Vente en Gros <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Prêt-à-Porter <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Mode Homme <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Mode Femme <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Mode Enfant <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Paris 18ème <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Prix Grossiste <span class="ticker-dot"></span></span>
+    <span class="ticker-item">5 Étoiles <span class="ticker-dot"></span></span>
+</div></div>
+
+<!-- ABOUT with real photo -->
+<section id="apropos">
+    <div class="container"><div class="about-layout">
+        <div class="about-visual reveal">
+            <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800&q=80" alt="Magasin de vêtements en gros" loading="lazy">
+            <div class="about-visual-overlay"></div>
+            <div class="about-visual-badges">
+                <div class="about-visual-badge"><span class="emoji">👔</span><span class="label">Homme</span></div>
+                <div class="about-visual-badge"><span class="emoji">👗</span><span class="label">Femme</span></div>
+                <div class="about-visual-badge"><span class="emoji">👶</span><span class="label">Enfant</span></div>
+                <div class="about-visual-badge"><span class="emoji">👟</span><span class="label">Accessoires</span></div>
+            </div>
+        </div>
+        <div class="about-text">
+            <span class="section-label reveal">À Propos</span>
+            <h2 class="section-title reveal">Un marché grossiste<br><span style="color:var(--gold)">d'excellence</span> à Paris</h2>
+            <p class="section-desc reveal">AN'JO-BUSINESS INTERNATIONAL est un marché de vente en gros de vêtements situé au cœur du quartier animé de la Goutte d'Or, dans le 18ème arrondissement de Paris. Nous proposons une large sélection de prêt-à-porter pour homme, femme et enfant, à des prix imbattables pour les professionnels.</p>
+            <p class="section-desc reveal">Notre engagement envers la qualité et le service client nous a valu une note parfaite de 5 étoiles sur Google. Que vous soyez revendeur, commerçant de marché ou gérant de boutique, nous sommes votre partenaire de confiance.</p>
+            <div class="about-stats reveal">
+                <div class="about-stat"><div class="num">5.0</div><div class="txt">Étoiles Google</div></div>
+                <div class="about-stat"><div class="num">1000+</div><div class="txt">Références</div></div>
+                <div class="about-stat"><div class="num">18e</div><div class="txt">Paris</div></div>
+            </div>
+        </div>
+    </div></div>
+</section>
+
+<!-- PRODUITS with real photos -->
+<section id="produits">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label reveal">Nos Produits</span>
+            <h2 class="section-title reveal">Des collections pour <span style="color:var(--gold)">tous</span></h2>
+            <p class="section-desc reveal">Découvrez nos gammes complètes de prêt-à-porter en gros. Nouvelles collections régulières, tendances actuelles, prix compétitifs.</p>
+        </div>
+        <div class="cat-grid">
+            <div class="cat-card reveal">
+                <div class="cat-img">
+                    <img src="https://images.unsplash.com/photo-1507680434567-5739c80be1ac?w=700&q=80" alt="Mode Homme" loading="lazy">
+                    <div class="cat-img-overlay"></div>
+                </div>
+                <div class="cat-body"><h3>Mode Homme</h3><p>Chemises, pantalons, costumes, vestes, t-shirts, jeans et survêtements. Collections classiques et tendance pour toutes les saisons.</p></div>
+            </div>
+            <div class="cat-card reveal reveal-delay-1">
+                <div class="cat-img">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80" alt="Mode Femme" loading="lazy">
+                    <div class="cat-img-overlay"></div>
+                </div>
+                <div class="cat-body"><h3>Mode Femme</h3><p>Robes, jupes, blouses, ensembles, abayas, hijabs et accessoires. Toutes tailles et tous styles disponibles.</p></div>
+            </div>
+            <div class="cat-card reveal reveal-delay-2">
+                <div class="cat-img">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=700&q=80" alt="Mode Enfant" loading="lazy">
+                    <div class="cat-img-overlay"></div>
+                </div>
+                <div class="cat-body"><h3>Mode Enfant</h3><p>Vêtements pour bébés, enfants et ados. Ensembles, t-shirts, pantalons, robes et tenues de cérémonie.</p></div>
+            </div>
+            <div class="cat-card reveal reveal-delay-3">
+                <div class="cat-img">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&q=80" alt="Chaussures" loading="lazy">
+                    <div class="cat-img-overlay"></div>
+                </div>
+                <div class="cat-body"><h3>Chaussures</h3><p>Baskets, chaussures de ville, sandales, escarpins et chaussures enfants. Toutes pointures disponibles en lots.</p></div>
+            </div>
+            <div class="cat-card reveal reveal-delay-1">
+                <div class="cat-img">
+                    <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700&q=80" alt="Accessoires" loading="lazy">
+                    <div class="cat-img-overlay"></div>
+                </div>
+                <div class="cat-body"><h3>Accessoires</h3><p>Sacs, ceintures, bijoux fantaisie, foulards, chapeaux et lunettes de soleil en lots grossiste.</p></div>
+            </div>
+            <div class="cat-card reveal reveal-delay-2">
+                <div class="cat-img">
+                    <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=700&q=80" alt="Textile Maison" loading="lazy">
+                    <div class="cat-img-overlay"></div>
+                </div>
+                <div class="cat-body"><h3>Textile &amp; Linge</h3><p>Draps, serviettes, couvertures et linge de maison en lots pour professionnels et revendeurs.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERIE PHOTOS -->
+<section id="galerie">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label reveal">Galerie</span>
+            <h2 class="section-title reveal">Notre <span style="color:var(--gold)">univers</span></h2>
+        </div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80" alt="Intérieur boutique" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Vêtements sur portants" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&q=80" alt="Collection mode" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80" alt="Mode femme" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&q=80" alt="Textiles colorés" loading="lazy"></div>
+        </div>
+    </div>
+</section>
+
+<!-- AVANTAGES with background photo -->
+<section id="avantages">
+    <div class="adv-bg"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1400&q=60" alt="" loading="lazy"></div>
+    <div class="container">
+        <div class="section-header" style="position:relative;z-index:1">
+            <span class="section-label reveal">Pourquoi Nous Choisir</span>
+            <h2 class="section-title reveal">Vos avantages <span style="color:var(--gold)">grossiste</span></h2>
+        </div>
+        <div class="adv-grid">
+            <div class="adv-card reveal"><div class="adv-num">01</div><h4>Prix Imbattables</h4><p>Des tarifs grossiste parmi les plus compétitifs de Paris. Marges confortables garanties pour votre revente.</p></div>
+            <div class="adv-card reveal reveal-delay-1"><div class="adv-num">02</div><h4>Nouveautés Régulières</h4><p>Arrivages fréquents et renouvellement constant des collections pour suivre les dernières tendances.</p></div>
+            <div class="adv-card reveal reveal-delay-2"><div class="adv-num">03</div><h4>Choix Immense</h4><p>Plus de 1000 références disponibles. Toutes tailles, tous styles, homme, femme et enfant.</p></div>
+            <div class="adv-card reveal reveal-delay-3"><div class="adv-num">04</div><h4>Service 5 Étoiles</h4><p>Accueil chaleureux, conseils personnalisés et accompagnement pour fidéliser votre clientèle.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA with background photo -->
+<div class="cta-banner">
+    <div class="cta-banner-bg">
+        <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1400&q=60" alt="" loading="lazy">
+    </div>
+    <div class="cta-banner-overlay"></div>
+    <div class="cta-inner">
+        <h2 class="reveal">Prêt à <span style="color:var(--gold)">approvisionner</span> votre boutique ?</h2>
+        <p class="reveal">Venez découvrir nos collections directement en magasin ou contactez-nous pour toute demande de renseignement.</p>
+        <div class="reveal" style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+            <a href="tel:+33752778500" class="btn btn-gold">📞 Appeler maintenant</a>
+            <a href="#contact" class="btn btn-ghost">Nous écrire →</a>
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label reveal">Contact</span>
+            <h2 class="section-title reveal">Rendez-nous <span style="color:var(--gold)">visite</span></h2>
+        </div>
+        <div class="contact-layout">
+            <div class="contact-info reveal">
+                <div class="contact-block"><div class="contact-icon">📍</div><div><h4>Adresse</h4><p>159 Rue des Poissonniers<br>75018 Paris, France</p></div></div>
+                <div class="contact-block"><div class="contact-icon">📞</div><div><h4>Téléphone</h4><p><a href="tel:+33752778500">07 52 77 85 00</a></p></div></div>
+                <div class="contact-block"><div class="contact-icon">🕐</div><div><h4>Horaires</h4><p>Ouvert tous les jours<br>Fermeture à 20h00</p></div></div>
+                <div class="contact-block"><div class="contact-icon">🚇</div><div><h4>Accès</h4><p>Métro Château Rouge (Ligne 4)<br>Bus 31, 56 — Arrêt Poissonniers</p></div></div>
+                <div class="hours-card">
+                    <h4>🕐 Horaires d'ouverture</h4>
+                    <div class="hours-row"><span class="day">Lundi</span><span class="time">9h00 — 20h00</span></div>
+                    <div class="hours-row"><span class="day">Mardi</span><span class="time">9h00 — 20h00</span></div>
+                    <div class="hours-row"><span class="day">Mercredi</span><span class="time">9h00 — 20h00</span></div>
+                    <div class="hours-row"><span class="day">Jeudi</span><span class="time">9h00 — 20h00</span></div>
+                    <div class="hours-row"><span class="day">Vendredi</span><span class="time">9h00 — 20h00</span></div>
+                    <div class="hours-row"><span class="day">Samedi</span><span class="time">9h00 — 20h00</span></div>
+                    <div class="hours-row"><span class="day">Dimanche</span><span class="time">10h00 — 19h00</span></div>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:.5rem;">Envoyez-nous un message</h3>
+                <p style="color:var(--gris);font-size:.88rem;margin-bottom:1rem;line-height:1.6;">Pour toute demande de renseignement, commande en gros ou partenariat.</p>
+                <div class="form-row"><input type="text" placeholder="Nom complet" required><input type="tel" placeholder="Téléphone" required></div>
+                <input type="email" placeholder="Adresse email">
+                <select><option value="" disabled selected>Type de demande</option><option>Renseignement général</option><option>Commande en gros</option><option>Demande de catalogue</option><option>Partenariat / Collaboration</option><option>Autre</option></select>
+                <textarea placeholder="Votre message..."></textarea>
+                <button class="btn btn-gold" type="button" onclick="alert('Merci pour votre message ! Nous vous recontacterons très rapidement.')">Envoyer le message →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="map-section"><div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2623.0!2d2.3495!3d48.8916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDUzJzMwLjAiTiAywrAyMScwMC4wIkU!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen loading="lazy"></iframe>
+</div></div>
+
+<footer><div class="footer-inner">
+    <div><div class="footer-brand">AN'JO-BUSINESS INTERNATIONAL</div><p class="footer-copy" style="margin-top:.3rem">Marché de vente en gros de vêtements — Paris 18e</p></div>
+    <p class="footer-copy">&copy; 2025 AN'JO-BUSINESS INTERNATIONAL. Tous droits réservés.</p>
+    <div class="footer-links"><a href="#accueil">Accueil</a><a href="#produits">Produits</a><a href="#contact">Contact</a></div>
+</div></footer>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('hidden'),800)});
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60)});
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('hamburger').classList.toggle('active')}
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const today=days[new Date().getDay()];
+document.querySelectorAll('.hours-row').forEach(r=>{if(r.querySelector('.day').textContent===today)r.classList.add('today')});
+</script>
+</body>
+</html>
